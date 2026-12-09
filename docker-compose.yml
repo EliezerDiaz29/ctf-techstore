@@ -1,0 +1,24 @@
+name: techstore
+
+services:
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      BOT_URL: http://bot:3001
+      FRONTEND_INTERNAL_URL: http://frontend
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  bot:
+    build: ./bot
+    depends_on:
+      - frontend
+    restart: unless-stopped

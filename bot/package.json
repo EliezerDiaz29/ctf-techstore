@@ -1,0 +1,14 @@
+{
+  "name": "techstore-moderacao",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simula a equipe de moderação revisando avaliações denunciadas",
+  "main": "moderador.js",
+  "scripts": {
+    "start": "node moderador.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "puppeteer-core": "^23.11.1"
+  }
+}
